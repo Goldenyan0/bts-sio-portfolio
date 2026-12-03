@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Ch. 2 : la balise viewport (indispensable en responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Epsilon - Boutique d'affiches de films</title>
+
+    <!-- Bootstrap : utilisé UNIQUEMENT pour la barre de menu (burger) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <!-- Notre CSS, chargé APRÈS Bootstrap pour pouvoir le surcharger -->
+    <link rel="stylesheet" href="./styles.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="./index.js"></script>
+</head>
+<body>
+
+    <!-- ========== EN-TÊTE : barre de menu Bootstrap ========== -->
+    <header class="entete">
+        <nav class="navbar navbar-expand-lg" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand logo" href="#">Projet <span>Epsilon</span></a>
+
+                <!-- Bouton burger : visible seulement en dessous de 992px (lg) -->
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Le menu : replié sur mobile/tablette, en ligne sur ordinateur -->
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#affiches">Affiches</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Panier (<span class="compteur">0</span>)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ========== BANNIÈRE ========== -->
+        <section class="hero">
+            <h1>Les plus belles affiches de films</h1>
+            <p>Décorez votre intérieur avec vos films préférés.</p>
+            <a href="#affiches" class="bouton bouton-clair">Voir les affiches</a>
+        </section>
+
+        <!-- ========== CARROUSEL « À LA UNE » (rempli par index.js) ========== -->
+        <section class="une">
+            <h2>À la une</h2>
+            <div class="carrousel"></div>
+        </section>
+
+        <!-- ========== GRILLE DES AFFICHES (remplie par index.js) ========== -->
+        <section id="affiches">
+            <h2>Nos affiches</h2>
+            <p class="message">Chargement des affiches…</p>
+            <div class="grille"></div>
+        </section>
+    </main>
+
+    <!-- ========== PIED DE PAGE ========== -->
+    <footer class="pied" id="contact">
+        <div class="pied-bloc">
+            <h4>Projet Epsilon</h4>
+            <p>Boutique en ligne d'affiches de films.</p>
+        </div>
+        <div class="pied-bloc">
+            <h4>Contact</h4>
+            <p>contact@projet-epsilon.fr</p>
+        </div>
+        <div class="pied-bloc">
+            <h4>Livraison</h4>
+            <p>Offerte dès 50 € d'achat.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

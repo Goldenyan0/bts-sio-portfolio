@@ -1,0 +1,219 @@
+
+* {
+    box-sizing: border-box;     
+}
+
+body, h1, h2, h3, h4, p, ul {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;             /* 1rem = 16px */
+    line-height: 1.5;
+    background-color: #14181f;
+    color: #f1f1f1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+section {
+    padding: 1.5rem 1rem;        /* haut/bas 1.5rem, gauche/droite 1rem */
+}
+
+.bouton {                        /* assez grand pour le doigt */
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #e50914;
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.bouton-clair {
+    background-color: #fff;
+    color: #14181f;
+}
+
+/* ---------- En-tête (la barre de menu vient de Bootstrap) ---------- */
+.entete {
+    background-color: #0b0d11;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #0982e5;
+}
+
+/* ---------- Ch. 5 : images fluides ---------- */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;              /* supprime le petit espace sous l'image */
+}
+
+/* ---------- Ch. 6 : bannière centrée avec flexbox ---------- */
+.hero {
+    min-height: 60vh;
+    display: flex;               /* active flexbox sur la bannière */
+    flex-direction: column;      /* titre, texte et bouton l'un sous l'autre */
+    justify-content: center;     /* centrés en HAUTEUR (axe principal = vertical) */
+    align-items: center;         /* centrés en LARGEUR (axe secondaire) */
+    gap: 1rem;                   /* 1rem d'espace entre chaque élément */
+    text-align: center;
+    background: linear-gradient(135deg, #e50914, #3a0ca3);
+}
+
+.hero h1 {
+    font-size: 1.75rem;
+}
+
+/* ---------- Ch. 6 : la carte ---------- */
+.carte {
+    background-color: #1f2430;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;               /* active flexbox sur la carte */
+    flex-direction: column;      /* image au-dessus, infos en dessous */
+}
+
+.carte-infos {
+    padding: 1rem;
+    display: flex;               /* active flexbox sur les infos */
+    flex-direction: column;      /* titre, détails, prix, bouton empilés */
+    gap: 0.5rem;                 /* 0.5rem entre chaque ligne */
+    flex-grow: 1;                /* prend toute la hauteur restante (une part) */
+}
+
+.carte h3 {
+    font-size: 1.1rem;
+    overflow-wrap: break-word;   /* Ch. 9 : coupe un mot trop long */
+}
+
+.carte-details {
+    color: #a0a7b4;
+    font-size: 0.875rem;
+}
+
+.carte-prix {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-top: auto;            /* pousse le prix et le bouton tout en bas */
+}
+
+/* ---------- Ch. 6 : pied de page ---------- */
+.pied {
+    display: flex;               /* active flexbox */
+    flex-direction: column;      /* mobile : les 3 blocs empilés */
+    gap: 1rem;                   /* 1rem entre les blocs */
+    padding: 1.5rem 1rem;
+    background-color: #0b0d11;
+}
+
+/* ---------- Ch. 7 : grille des affiches ---------- */
+.grille {
+    display: grid;               /* active la grille */
+    grid-template-columns: 1fr;  /* mobile : 1 seule colonne */
+    gap: 1rem;                   /* 1rem entre les cartes */
+}
+
+.message {
+    color: #a0a7b4;
+}
+
+/* ---------- Ch. 9 : carrousel adaptatif ---------- */
+.carrousel {
+    display: flex;               /* les bannières sur une ligne */
+    gap: 1rem;
+    overflow-x: auto;            /* défilement horizontal au doigt */
+    scroll-snap-type: x mandatory; /* active le « calage » */
+}
+
+.carrousel img {
+    width: 85%;                  /* 85 % : on devine l'image suivante */
+    flex-shrink: 0;              /* l'image ne doit pas rétrécir */
+    border-radius: 8px;
+    scroll-snap-align: start;    /* se cale au bord gauche */
+}
+
+/* =========================================================
+   Ch. 8 : MEDIA QUERIES (mobile first => min-width)
+   Mêmes points de rupture que Bootstrap : 576 / 768 / 992px
+   ========================================================= */
+
+/* Grand téléphone */
+@media (min-width: 576px) {
+    .grille {
+        grid-template-columns: repeat(4, 1fr);  /* 2 colonnes égales */
+    }
+
+    .carrousel img { width: 60%; }              /* un peu plus d'une bannière */
+}
+
+/* Tablette */
+@media (min-width: 768px) {
+    .grille {
+        grid-template-columns: repeat(3, 1fr);  /* 3 colonnes égales */
+    }
+
+    .pied {
+        flex-direction: row;                     /* les blocs côte à côte */
+        justify-content: space-around;           /* espace autour de chaque bloc */
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .carrousel img { width: 45%; }              /* un peu plus de 2 bannières */
+}
+
+/* Ordinateur */
+@media (min-width: 992px) {
+    .grille {
+        grid-template-columns: repeat(4, 1fr);  /* 4 colonnes égales */
+    }
+
+    main {
+        max-width: 1200px;                       /* jamais plus large que 1200px */
+        margin: 0 auto;                          /* centré */
+    }
+
+    /* survol seulement sur ordinateur (pas de souris sur mobile) */
+    .carte {
+        transition: transform 0.2s;
+    }
+
+    .carte:hover {
+        transform: scale(1.03);                  /* la carte grossit de 3 % */
+    }
+
+    .carrousel img { width: 32%; }              /* 3 bannières visibles */
+}
+
+/* Téléphone tourné en paysage (écran peu haut) */
+@media (orientation: landscape) and (max-height: 500px) {
+    .hero {
+        min-height: 90vh;                        /* la bannière remplit presque l'écran */
+    }
+}

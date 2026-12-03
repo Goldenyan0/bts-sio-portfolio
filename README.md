@@ -14,8 +14,6 @@ Boutique d'affiches de films, responsive et mobile first, alimentée par l'[API 
 
 Points de rupture : 1 colonne sur téléphone, puis 2, 3 et 4 colonnes ; menu burger jusqu'à 991 px.
 
-À vérifier : la media query `576px` contient `repeat(4, 1fr)` alors que le cours attend 2 colonnes (`repeat(2, 1fr)`).
-
 Lancer : ouvrir le dossier dans VS Code, puis clic droit sur `index.html` > **Open with Live Server**.
 
 ## 2. Portfolio (à faire)

@@ -38,7 +38,7 @@ On transforme le site Epsilon en portfolio pour l'épreuve E5 : **une card = un 
 - WAMP (Windows) ou XAMPP, démarré. Le PHP s'ouvre toujours par `http://localhost/...`, jamais par double-clic ni Live Server.
 - Dossier `portfolio` dans `C:\wamp64\www` (ou `C:\xampp\htdocs`) avec :
   - `index.html` et `styles.css` de ce dépôt (pas `index.js`, remplacé par PHP) ;
-  - `img/epsilon-ordinateur.png` : une capture du site Epsilon ;
-  - `doc/epsilon.pdf` : sa documentation technique ;
+  - `img/epsilon-ordinateur.png` : capture du site Epsilon (fournie dans ce dépôt) ;
+  - `doc/epsilon.pdf` : sa documentation technique (fournie dans ce dépôt) ;
   - `sql/competences.sql` : fourni par l'enseignant (non publié ici).
 - Le PDF du cours n'est pas publié dans ce dépôt (support de l'école).
